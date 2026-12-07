@@ -31,4 +31,13 @@ class UserService {
         return userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
     }
+
+    @Transactional(readOnly = true)
+    public UserProfileInternalDto getUserByIdInternal(Long id) {
+        User user = getUserById(id);
+        return new UserProfileInternalDto(user.getId(), user.getName(),
+                user.getCreditScore(), user.getAnnualIncome(),
+                user.getTotalAssets()
+        );
+    }
 }

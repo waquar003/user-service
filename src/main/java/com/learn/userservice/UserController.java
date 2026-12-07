@@ -21,4 +21,9 @@ class UserController {
     public ResponseEntity<User> getUserById(@PathVariable Long id) {
         return ResponseEntity.status(HttpStatus.OK).body(userService.getUserById(id));
     }
+
+    @GetMapping("/internal/{id}")
+    public ResponseEntity<UserProfileInternalDto> getUserByIdInternal(@PathVariable Long id) {
+        return ResponseEntity.status(HttpStatus.OK).body(userService.getUserByIdInternal(id));
+    }
 }
